@@ -1,6 +1,7 @@
 package com.example.dogspas
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -16,6 +17,7 @@ import com.mapbox.geojson.Point
 import com.mapbox.maps.extension.compose.MapboxMap
 import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
 import com.mapbox.maps.extension.compose.style.MapStyle
+import com.mapbox.maps.extension.compose.style.rememberStyleState
 
 
 class MainActivity : ComponentActivity() {
@@ -29,7 +31,22 @@ class MainActivity : ComponentActivity() {
                     scaleBar = { },
                     style = {
                         MapStyle(
-                            style = "mapbox://styles/examples/cm37hh1nx017n01qk2hngebzt")  //Appends custom style to the map, overriding default style and passing in relevant data
+                            style = "mapbox://styles/examples/cm37hh1nx017n01qk2hngebzt",  //Appends custom style to the map, overriding default style and passing in relevant data
+                            styleState = rememberStyleState {
+                                styleInteractionsState
+                                    .onLayerClicked(id = "dog-groomers-3o4sdb") { feature, context ->
+
+                                        Log.d("Mapbox", feature.properties.toString());
+                                        true
+                                    }
+                                    .onLayerClicked(id="dog-groomers-boston-marker") { feature, context ->
+
+                                        Log.d("Mapbox", feature.properties.toString());
+                                        true
+
+                                    }
+                            }
+                        )
                     },
                     // Sets viewport over Boston MA
                     mapViewportState = rememberMapViewportState {
