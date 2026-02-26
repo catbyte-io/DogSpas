@@ -41,6 +41,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.dogspas.ui.theme.DogSpasTheme
 import com.mapbox.geojson.Point
@@ -112,6 +113,56 @@ class MainActivity : ComponentActivity() {
                         }
                     },
                 )
+
+                // Adds UI element with call to action and title text
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth(0.5f)
+                        .fillMaxHeight(0.15f)
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .fillMaxHeight(0.3f)
+                            .clip(shape = RoundedCornerShape(5.dp))
+                            .padding(1.dp)
+                            .background(Color.White)
+                    ) {
+                        Row(modifier = Modifier.padding(1.dp)) {
+                            Icon(
+                                Icons.Filled.Favorite,
+                                "",
+                                tint = Color.Red,
+                                modifier = Modifier.padding(2.dp)
+                            )
+                            Text(
+                                "Pet Spa Finder",
+                                style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.padding(8.dp, 1.dp, 1.dp, 1.dp)
+                            )
+                        }
+                    }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .fillMaxHeight(0.7f)
+                            .padding(1.dp)
+                            .clip(shape = RoundedCornerShape(5.dp))
+                            .background(Color.White)
+                    ) {
+                        Row(modifier = Modifier.padding(1.dp)) {
+                            Text(
+                                "Click a marker for more information.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.padding(5.dp, 2.dp,)
+                            )
+                        }
+                    }
+                }
+
+                // Checks if marker is tapped
                 if (showBottomSheet) {
                     ModalBottomSheet(
                         onDismissRequest = { showBottomSheet = false },
@@ -133,7 +184,7 @@ class MainActivity : ComponentActivity() {
                             ) {
                                 Text("Rating: ", style = MaterialTheme.typography.bodyMedium)
                                 val roundedRating = locationRating.value.toFloat().roundToInt()
-                                for (i in 0..roundedRating - 1) {
+                                for (i in 0..roundedRating-1) {
                                     Icon(Icons.Filled.Star, "", tint = Color.Red)
                                 }
                             }
